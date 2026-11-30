@@ -294,12 +294,15 @@ function openModalDetails(node) {
      </div>`
       : '';
 
+    const qrCodeHTML = node.name === 'Web Dev Subject'
+      ? '<img src="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&data=https://tintin1226.github.io/web_development_subject/&margin=25&color=00f0ff&bgcolor=0b0712" alt="QR code for the Web Dev Subject project" style="width: 150px; max-width: 100%; height: auto; display: block; margin: 0 auto 1.5rem;">'
+      : '';
+
     let buttonsHTML = '';
 
     if ((node.url && node.url.trim() !== '') || (node.liveUrl && node.liveUrl.trim() !== '')) {
       buttonsHTML += `<div style="display: flex; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap;">`;
 
-      // Live Page Button (Pink theme)
       if (node.liveUrl && node.liveUrl.trim() !== '') {
         buttonsHTML += `
           <a href="${node.liveUrl}" target="_blank" rel="noopener noreferrer" class="modal-action-btn">
@@ -307,7 +310,6 @@ function openModalDetails(node) {
           </a>`;
       }
 
-      // GitHub Source Code Button (Cyan/Secondary theme)
       if (node.url && node.url.trim() !== '') {
         buttonsHTML += `
           <a href="${node.url}" target="_blank" rel="noopener noreferrer" class="modal-action-btn secondary">
@@ -325,6 +327,7 @@ function openModalDetails(node) {
       ${mediaHTML}
       
       <div class="modal-description">${node.desc}</div>
+      ${qrCodeHTML}
       <div class="modal-tags-group">
         ${(node.tags || []).map(t => `<span class="dtag">${t}</span>`).join('')}
       </div>
